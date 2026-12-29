@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background: #080808;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink antialiased;
+  min-height: 100dvh;
+  background-color: #080808;
+  background-image:
+    linear-gradient(#ffffff14 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff14 1px, transparent 1px),
+    radial-gradient(circle at 15% 0%, #7dd3fc1f, transparent 45%),
+    radial-gradient(circle at 85% 100%, #a78bfa1f, transparent 45%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+  background-position: center, center, center, center;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #7dd3fc33;
+  color: #f2f2ef;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffffff14;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff22;
+}
+
+/* Базовая карточка в стиле iOS Liquid Glass: backdrop-blur-2xl + граница #ffffff0d */
+.glass-panel {
+  @apply backdrop-blur-2xl border border-[#ffffff0d];
+  background: linear-gradient(180deg, #ffffff0a, #ffffff05);
+}
+
+/* Компактный вариант для пилюль и чипов */
+.glass-chip {
+  @apply backdrop-blur-xl border border-[#ffffff0d];
+  background: #ffffff08;
+}
+
+:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Секретная зона — оверлей на весь экран, скрыт по умолчанию.        */
+/* JS переключает display и класс is-open отдельно: сначала           */
+/* display:flex, затем (следующим кадром) добавляется is-open —       */
+/* только тогда браузер плавно анимирует opacity через transition.    */
+/* Так как display нельзя анимировать напрямую.                       */
+/* ------------------------------------------------------------------ */
+.secret-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 6, 8, 0.94);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.secret-overlay.is-open {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
